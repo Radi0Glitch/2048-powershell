@@ -14,15 +14,15 @@ function Draw {
     Clear-Host
     Write-Host "Score: $score`n" -ForegroundColor Cyan
     0..3 | % {
-        $y = $_; $line = ""
+        $y = $_
         0..3 | % {
             $v = $g[$y][$_]
             $c = $colors[$v]
             if(!$c) { $c = 8 }
             $pad = " " * (4 - "$v".Length)
-            $line += "[$pad$v] "
+            Write-Host "[$pad$v] " -ForegroundColor $c -NoNewline
         }
-        Write-Host $line -ForegroundColor $c
+        Write-Host ""
     }
     Write-Host "`nWASD/Arrows: Move, Esc: Quit" -ForegroundColor Gray
 }
